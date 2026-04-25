@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Daren Saad Portfolio</title>
+  <style>
+    :root {
+      --bg:#09090c;
+      --card:#121218;
+      --gold:#d8b46a;
+      --gold-soft:#f1d8a2;
+      --text:#f7f3ec;
+      --muted:#bbb4a8;
+      --danger:#e05555;
+      --danger-soft:#ff8080;
+      --line:rgba(216,180,106,.18);
+      --shadow:0 18px 60px rgba(0,0,0,.38);
+      --radius:20px;
+      --max:900px;
+    }
+
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(216,180,106,.07), transparent 22%),
+        linear-gradient(180deg, #09090b 0%, #0d0d11 100%);
+      min-height:100vh;
+    }
+    a { color:inherit; text-decoration:none; }
+
+    /* ── Login screen ── */
+    .login-wrap {
+      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .login-box {
+      width:100%; max-width:400px; padding:40px;
+      background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));
+      border:1px solid var(--line); border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .login-logo {
+      width:52px; height:52px; border-radius:16px; display:grid; place-items:center;
+      font-weight:900; font-size:18px;
+      background:linear-gradient(135deg,#f2deb2,#c5983c 60%,#9b6f1e); color:#121212;
+      margin-bottom:20px;
+    }
+    .login-box h1 { font-size:22px; margin:0 0 6px; }
+    .login-box p { color:var(--muted); font-size:14px; margin:0 0 28px; }
+
+    /* ── Form elements ── */
+    label { display:block; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:7px; }
+    input, select {
+      width:100%; padding:12px 14px; border-radius:12px; font-size:15px;
+      background:rgba(255,255,255,.04); border:1px solid rgba(216,180,106,.15);
+      color:var(--text); outline:none; transition:border-color .2s;
+      font-family:inherit;
+    }
+    input:focus, select:focus { border-color:rgba(216,180,106,.45); }
+    select option { background:#1a1a20; }
+
+    .field { margin-bottom:16px; }
+
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:12px 20px; border-radius:999px; font-weight:700; font-size:15px;
+      background:linear-gradient(135deg,#f4dfb4,#d8b46a 55%,#b8862f); color:#131313;
+      border:none; cursor:pointer; transition:transform .15s, opacity .15s;
+      box-shadow:0 8px 24px rgba(216,180,106,.2);
+    }
+    .btn:hover { transform:translateY(-1px); }
+    .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+    .btn-ghost {
+      background:rgba(255,255,255,.03); color:var(--text);
+      border:1px solid var(--line); box-shadow:none;
+    }
+    .btn-ghost:hover { background:rgba(255,255,255,.06); }
+    .btn-danger {
+      background:rgba(224,85,85,.12); color:var(--danger-soft);
+      border:1px solid rgba(224,85,85,.25); box-shadow:none; padding:8px 14px; font-size:13px;
+    }
+    .btn-danger:hover { background:rgba(224,85,85,.22); }
+    .btn-sm { padding:8px 14px; font-size:13px; }
+
+    .error-msg {
+      margin-top:12px; padding:10px 14px; border-radius:10px;
+      background:rgba(224,85,85,.1); border:1px solid rgba(224,85,85,.25);
+      color:var(--danger-soft); font-size:14px; display:none;
+    }
+
+    /* ── Dashboard ── */
+    #dashboard { display:none; }
+    .topbar {
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:16px 24px; border-bottom:1px solid var(--line);
+      background:rgba(10,10,12,.8); backdrop-filter:blur(12px);
+      position:sticky; top:0; z-index:10;
+    }
+    .topbar-brand { display:flex; align-items:center; gap:12px; }
+    .topbar-logo {
+      width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+      font-weight:900; font-size:14px;
+      background:linear-gradient(135deg,#f2deb2,#c5983c 60%,#9b6f1e); color:#121212;
+    }
+    .topbar h1 { font-size:15px; margin:0; font-weight:800; }
+    .topbar p { font-size:12px; color:var(--muted); margin:2px 0 0; }
+
+    .main { max-width:var(--max); margin:0 auto; padding:32px 24px 64px; }
+
+    /* ── Upload card ── */
+    .upload-card {
+      padding:32px;
+      background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));
+      border:1px solid var(--line); border-radius:var(--radius);
+      margin-bottom:36px;
+    }
+    .upload-card h2 { font-size:20px; margin:0 0 22px; }
+
+    .drop-zone {
+      border:2px dashed rgba(216,180,106,.25); border-radius:14px;
+      padding:36px 24px; text-align:center; cursor:pointer;
+      transition:border-color .2s, background .2s; position:relative;
+      margin-bottom:16px;
+    }
+    .drop-zone:hover, .drop-zone.over { border-color:rgba(216,180,106,.55); background:rgba(216,180,106,.04); }
+    .drop-zone input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+    .drop-zone .drop-icon { font-size:32px; margin-bottom:10px; }
+    .drop-zone p { margin:0; color:var(--muted); font-size:14px; }
+    .drop-zone .file-name { margin-top:8px; color:var(--gold-soft); font-size:14px; font-weight:700; display:none; }
+
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+    /* ── Progress bar ── */
+    .progress-wrap { margin-top:14px; display:none; }
+    .progress-label { font-size:13px; color:var(--muted); margin-bottom:6px; display:flex; justify-content:space-between; }
+    .progress-bar { height:6px; border-radius:999px; background:rgba(255,255,255,.06); overflow:hidden; }
+    .progress-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#c5983c,#f2deb2); width:0%; transition:width .3s; }
+
+    .upload-result {
+      margin-top:14px; padding:12px 16px; border-radius:12px; font-size:14px; display:none;
+    }
+    .upload-result.success { background:rgba(80,200,120,.1); border:1px solid rgba(80,200,120,.25); color:#7de8a0; }
+    .upload-result.error   { background:rgba(224,85,85,.1);  border:1px solid rgba(224,85,85,.25);  color:var(--danger-soft); }
+
+    /* ── Videos table ── */
+    .section-title {
+      font-size:20px; font-weight:800; margin:0 0 16px; display:flex; align-items:center;
+      justify-content:space-between; gap:12px;
+    }
+    .count-badge {
+      font-size:13px; font-weight:700; padding:4px 12px; border-radius:999px;
+      background:rgba(216,180,106,.1); border:1px solid var(--line); color:var(--gold-soft);
+    }
+
+    .videos-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:16px; }
+    .vid-card {
+      border-radius:16px; overflow:hidden;
+      background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));
+      border:1px solid var(--line);
+    }
+    .vid-thumb {
+      aspect-ratio:9/16; position:relative; overflow:hidden; background:#0e0e12; cursor:pointer;
+    }
+    .vid-thumb video { width:100%; height:100%; object-fit:cover; display:block; }
+    .vid-thumb::after {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.5));
+    }
+    .vid-info { padding:14px; }
+    .vid-tag {
+      display:inline-flex; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800;
+      background:rgba(216,180,106,.08); border:1px solid rgba(216,180,106,.18); color:var(--gold-soft);
+      margin-bottom:8px;
+    }
+    .vid-title { font-size:14px; font-weight:700; line-height:1.4; margin-bottom:4px; }
+    .vid-date { font-size:12px; color:var(--muted); margin-bottom:12px; }
+    .vid-actions { display:flex; gap:8px; }
+
+    .empty-state {
+      padding:56px 24px; text-align:center; border:1px dashed rgba(216,180,106,.15);
+      border-radius:var(--radius); color:var(--muted);
+    }
+    .empty-state p { margin:8px 0 0; font-size:14px; }
+
+    .skeleton-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+    .skel-card { border-radius:16px; overflow:hidden; border:1px solid var(--line); }
+    .skel-thumb {
+      aspect-ratio:9/16;
+      background:linear-gradient(90deg,#1a1a1f 25%,#222228 50%,#1a1a1f 75%);
+      background-size:200% 100%; animation:shimmer 1.4s infinite;
+    }
+    .skel-body { padding:14px; }
+    .skel-line {
+      height:12px; border-radius:6px; margin-bottom:10px;
+      background:linear-gradient(90deg,#1a1a1f 25%,#222228 50%,#1a1a1f 75%);
+      background-size:200% 100%; animation:shimmer 1.4s infinite;
+    }
+    .skel-line.short { width:55%; }
+    @keyframes shimmer { to { background-position:-200% 0; } }
+
+    @media (max-width:560px) {
+      .form-row { grid-template-columns:1fr; }
+      .main { padding:20px 16px 48px; }
+      .upload-card { padding:20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Login Screen ── -->
+<div class="login-wrap" id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">DS</div>
+    <h1>Admin Portal</h1>
+    <p>Enter your admin key to manage portfolio videos.</p>
+    <div class="field">
+      <label for="key-input">Admin Key</label>
+      <input type="password" id="key-input" placeholder="Enter admin key" autocomplete="current-password" />
+    </div>
+    <button class="btn" style="width:100%;" onclick="login()">Sign In ↗</button>
+    <div class="error-msg" id="login-error">Incorrect admin key. Please try again.</div>
+  </div>
+</div>
+
+<!-- ── Dashboard ── -->
+<div id="dashboard">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">DS</div>
+      <div>
+        <h1>Admin Portal</h1>
+        <p>Daren Saad · Portfolio Manager</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <a href="index.html" class="btn btn-ghost btn-sm" target="_blank">View Site ↗</a>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- Upload Form -->
+    <div class="upload-card">
+      <h2>Upload New Video</h2>
+
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file-input" accept="video/mp4,video/webm,video/quicktime,video/x-msvideo" />
+        <div class="drop-icon">🎬</div>
+        <p>Drag &amp; drop a video here, or <strong style="color:var(--gold-soft)">click to browse</strong></p>
+        <p style="margin-top:6px;font-size:12px;">MP4, WebM, MOV, AVI</p>
+        <div class="file-name" id="file-name"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="field" style="margin:0;">
+          <label for="title-input">Title</label>
+          <input type="text" id="title-input" placeholder="e.g. Himachal Pradesh — 3-day trip" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="tag-input">Category</label>
+          <select id="tag-input">
+            <option value="✈️ Travel Reel">✈️ Travel Reel</option>
+            <option value="🎙️ Podcast Clip">🎙️ Podcast Clip</option>
+            <option value="📱 Brand Reel">📱 Brand Reel</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <button class="btn" id="upload-btn" onclick="uploadVideo()">Upload Video</button>
+      </div>
+
+      <div class="progress-wrap" id="progress-wrap">
+        <div class="progress-label">
+          <span>Uploading…</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <div class="upload-result" id="upload-result"></div>
+    </div>
+
+    <!-- Videos List -->
+    <div class="section-title">
+      Uploaded Videos
+      <span class="count-badge" id="video-count">0 videos</span>
+    </div>
+    <div id="videos-container">
+      <!-- skeleton while loading -->
+      <div class="skeleton-grid" id="skeleton">
+        <div class="skel-card"><div class="skel-thumb"></div><div class="skel-body"><div class="skel-line short"></div><div class="skel-line"></div></div></div>
+        <div class="skel-card"><div class="skel-thumb"></div><div class="skel-body"><div class="skel-line short"></div><div class="skel-line"></div></div></div>
+        <div class="skel-card"><div class="skel-thumb"></div><div class="skel-body"><div class="skel-line short"></div><div class="skel-line"></div></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const API = 'http://localhost:8000';
+  const SESSION_KEY = 'portfolio_admin_key';
+
+  // ── Auth ──
+  function getKey() { return sessionStorage.getItem(SESSION_KEY); }
+
+  async function login() {
+    const key = document.getElementById('key-input').value.trim();
+    if (!key) return;
+
+    const res = await fetch(`${API}/admin/videos`, {
+      headers: { 'X-Admin-Key': key }
+    });
+
+    if (res.ok) {
+      sessionStorage.setItem(SESSION_KEY, key);
+      document.getElementById('login-error').style.display = 'none';
+      showDashboard();
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem(SESSION_KEY);
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('key-input').value = '';
+  }
+
+  function showDashboard() {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    loadVideos();
+  }
+
+  // Auto-login if key already in session
+  if (getKey()) showDashboard();
+
+  // Enter key on login
+  document.getElementById('key-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') login();
+  });
+
+  // ── File drop zone ──
+  const dropZone = document.getElementById('drop-zone');
+  const fileInput = document.getElementById('file-input');
+  const fileNameEl = document.getElementById('file-name');
+
+  fileInput.addEventListener('change', () => showFileName(fileInput.files[0]));
+
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('over');
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      fileInput.files = dt.files;
+      showFileName(file);
+    }
+  });
+
+  function showFileName(file) {
+    if (!file) return;
+    fileNameEl.textContent = `📎 ${file.name}`;
+    fileNameEl.style.display = 'block';
+  }
+
+  // ── Upload ──
+  async function uploadVideo() {
+    const file = fileInput.files[0];
+    const title = document.getElementById('title-input').value.trim();
+    const tag = document.getElementById('tag-input').value;
+    const resultEl = document.getElementById('upload-result');
+    const progressWrap = document.getElementById('progress-wrap');
+    const progressFill = document.getElementById('progress-fill');
+    const progressPct = document.getElementById('progress-pct');
+    const uploadBtn = document.getElementById('upload-btn');
+
+    resultEl.style.display = 'none';
+
+    if (!file) return showResult('error', 'Please select a video file first.');
+    if (!title) return showResult('error', 'Please enter a title.');
+
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('title', title);
+    formData.append('tag', tag);
+
+    uploadBtn.disabled = true;
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '0%';
+    progressPct.textContent = '0%';
+
+    try {
+      await new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `${API}/admin/upload`);
+        xhr.setRequestHeader('X-Admin-Key', getKey());
+
+        xhr.upload.onprogress = e => {
+          if (e.lengthComputable) {
+            const pct = Math.round((e.loaded / e.total) * 100);
+            progressFill.style.width = pct + '%';
+            progressPct.textContent = pct + '%';
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status === 200) resolve();
+          else reject(new Error(JSON.parse(xhr.responseText)?.detail || 'Upload failed'));
+        };
+        xhr.onerror = () => reject(new Error('Network error'));
+        xhr.send(formData);
+      });
+
+      showResult('success', `✓ "${title}" uploaded successfully.`);
+      fileInput.value = '';
+      fileNameEl.style.display = 'none';
+      document.getElementById('title-input').value = '';
+      loadVideos();
+    } catch (err) {
+      showResult('error', `✗ ${err.message}`);
+    } finally {
+      uploadBtn.disabled = false;
+      progressWrap.style.display = 'none';
+    }
+  }
+
+  function showResult(type, msg) {
+    const el = document.getElementById('upload-result');
+    el.className = `upload-result ${type}`;
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  // ── Load videos ──
+  async function loadVideos() {
+    const container = document.getElementById('videos-container');
+    document.getElementById('skeleton').style.display = 'grid';
+
+    try {
+      const res = await fetch(`${API}/admin/videos`, {
+        headers: { 'X-Admin-Key': getKey() }
+      });
+      if (!res.ok) throw new Error();
+      const videos = await res.json();
+
+      document.getElementById('video-count').textContent =
+        `${videos.length} video${videos.length !== 1 ? 's' : ''}`;
+
+      container.innerHTML = '';
+
+      if (videos.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>No videos uploaded yet</strong>
+            <p>Use the form above to upload your first reel.</p>
+          </div>`;
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'videos-grid';
+
+      videos.forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'vid-card';
+        card.id = `vid-${v.id}`;
+        const date = new Date(v.created_at).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+        card.innerHTML = `
+          <div class="vid-thumb">
+            <video src="${API}/uploads/${v.filename}" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="vid-info">
+            <div class="vid-tag">${v.tag}</div>
+            <div class="vid-title">${v.title}</div>
+            <div class="vid-date">${date}</div>
+            <div class="vid-actions">
+              <button class="btn btn-danger" onclick="deleteVideo(${v.id}, '${v.title.replace(/'/g,"\\'")}')">Delete</button>
+            </div>
+          </div>`;
+
+        const video = card.querySelector('video');
+        card.querySelector('.vid-thumb').addEventListener('mouseenter', () => video.play());
+        card.querySelector('.vid-thumb').addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+    } catch {
+      container.innerHTML = `
+        <div class="empty-state">
+          <strong>Could not load videos</strong>
+          <p>Make sure the backend is running at ${API}</p>
+        </div>`;
+    }
+  }
+
+  // ── Delete ──
+  async function deleteVideo(id, title) {
+    if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
+
+    const res = await fetch(`${API}/admin/videos/${id}`, {
+      method: 'DELETE',
+      headers: { 'X-Admin-Key': getKey() }
+    });
+
+    if (res.ok) {
+      document.getElementById(`vid-${id}`)?.remove();
+      const grid = document.querySelector('.videos-grid');
+      if (grid && grid.children.length === 0) {
+        document.getElementById('videos-container').innerHTML = `
+          <div class="empty-state">
+            <strong>No videos uploaded yet</strong>
+            <p>Use the form above to upload your first reel.</p>
+          </div>`;
+      }
+      const countEl = document.getElementById('video-count');
+      const cur = parseInt(countEl.textContent) - 1;
+      countEl.textContent = `${cur} video${cur !== 1 ? 's' : ''}`;
+    } else {
+      alert('Failed to delete video. Please try again.');
+    }
+  }
+</script>
+</body>
+</html>
