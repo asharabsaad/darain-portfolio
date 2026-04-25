@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Daren Saad | Travel & Podcast Reels Editor</title>
+  <meta name="description" content="Premium short-form video editing for travel reels, podcast clips, and creator content with Hinglish/English subtitles, strong hooks, and clean color grading." />
+  <style>
+    :root {
+      --bg:#09090c;
+      --bg-soft:#111116;
+      --card:#121218;
+      --gold:#d8b46a;
+      --gold-soft:#f1d8a2;
+      --text:#f7f3ec;
+      --muted:#bbb4a8;
+      --line:rgba(216,180,106,.18);
+      --line-strong:rgba(216,180,106,.28);
+      --shadow:0 18px 60px rgba(0,0,0,.38);
+      --radius:24px;
+      --radius-sm:18px;
+      --max:1120px;
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(216,180,106,.08), transparent 22%),
+        radial-gradient(circle at 85% 10%, rgba(216,180,106,.06), transparent 18%),
+        linear-gradient(180deg, #09090b 0%, #0d0d11 55%, #09090c 100%);
+    }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; display:block; }
+
+    .wrap {
+      max-width:var(--max);
+      margin:0 auto;
+      padding:24px;
+      padding-left:max(24px, env(safe-area-inset-left));
+      padding-right:max(24px, env(safe-area-inset-right));
+      padding-bottom:max(24px, env(safe-area-inset-bottom));
+    }
+
+    .nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:14px 18px;
+      border-radius:999px;
+      position:sticky;
+      top:16px;
+      z-index:20;
+      background:rgba(10,10,12,.72);
+      border:1px solid rgba(216,180,106,.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:var(--shadow);
+    }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .logo {
+      width:46px; height:46px; border-radius:16px; display:grid; place-items:center; flex:0 0 auto;
+      font-weight:900; background:linear-gradient(135deg,#f2deb2,#c5983c 60%,#9b6f1e); color:#121212;
+      box-shadow:0 10px 30px rgba(197,152,60,.28);
+    }
+    .brand-copy { min-width:0; }
+    .brand h1 { font-size:16px; margin:0; font-weight:800; letter-spacing:.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .brand p { margin:2px 0 0; color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .nav-links { display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+
+    .link,.btn,.ghost,.card-btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:12px 18px;
+      border-radius:999px;
+      font-weight:700;
+      min-height:46px;
+      transition:transform .2s ease, opacity .2s ease, background .2s ease;
+    }
+    .link { color:var(--muted); }
+    .link:hover { color:var(--text); }
+    .btn,.card-btn {
+      background:linear-gradient(135deg,#f4dfb4,#d8b46a 55%,#b8862f);
+      color:#131313;
+      box-shadow:0 14px 30px rgba(216,180,106,.18);
+    }
+    .ghost { background:rgba(255,255,255,.02); border:1px solid var(--line); color:var(--text); }
+    .btn:hover,.ghost:hover,.card-btn:hover { transform:translateY(-1px); }
+
+    .panel,.card {
+      background:linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.01));
+      border:1px solid rgba(216,180,106,.12);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    /* ── Hero ── */
+    .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:stretch; margin-top:28px; }
+    .hero-copy { padding:42px; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px;
+      border:1px solid var(--line); color:var(--gold-soft); font-size:13px; font-weight:700;
+      background:rgba(216,180,106,.05);
+    }
+    .hero-title { font-size:clamp(36px, 6vw, 62px); line-height:1.02; margin:18px 0 14px; letter-spacing:-1.4px; }
+    .gold { background:linear-gradient(135deg,#fff4d7,#d8b46a 45%,#9c701f); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { font-size:18px; line-height:1.75; color:var(--muted); max-width:720px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:24px; }
+    .stat { padding:18px; border-radius:18px; background:rgba(255,255,255,.02); border:1px solid rgba(216,180,106,.08); }
+    .stat strong { display:block; font-size:26px; color:var(--gold-soft); }
+    .stat span { display:block; margin-top:6px; color:var(--muted); font-size:14px; line-height:1.5; }
+
+    .hero-side { padding:24px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; }
+    .hero-side::before {
+      content:""; position:absolute; inset:0; border-radius:inherit;
+      background:radial-gradient(circle at 100% 0%, rgba(216,180,106,.18), transparent 32%);
+      pointer-events:none;
+    }
+    .badge { display:inline-flex; padding:9px 12px; border-radius:999px; background:rgba(216,180,106,.08); color:var(--gold-soft); border:1px solid var(--line); font-size:13px; font-weight:800; }
+    .preview-box {
+      margin-top:18px; border-radius:28px; border:1px solid rgba(216,180,106,.15); padding:14px;
+      background:linear-gradient(180deg,#101015,#0c0c11); width:min(100%,320px); align-self:center;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 18px 50px rgba(0,0,0,.42);
+    }
+    .screen {
+      aspect-ratio:9/16; border-radius:20px; overflow:hidden; border:1px solid rgba(216,180,106,.12);
+      background:linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.2)), linear-gradient(135deg,#40321c,#17181d 34%,#101014 65%,#61461d);
+      display:flex; align-items:flex-end; padding:16px; position:relative;
+    }
+    .screen::after {
+      content:"Strong hook • subtitles • color grading";
+      position:absolute; left:14px; right:14px; top:14px; padding:8px 10px; border-radius:999px;
+      font-size:12px; font-weight:800; background:rgba(10,10,12,.58);
+      border:1px solid rgba(216,180,106,.18); color:var(--gold-soft); text-align:center;
+    }
+    .subtitle-demo {
+      width:100%; padding:14px 12px; border-radius:16px; background:rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.08); font-weight:800; line-height:1.45; font-size:18px;
+    }
+    .subtitle-demo span { color:var(--gold-soft); }
+    .fit-box { margin-top:20px; padding:18px; border-radius:18px; background:rgba(255,255,255,.02); border:1px solid rgba(216,180,106,.08); }
+    .fit-box h3 { margin:0 0 10px; font-size:16px; color:var(--gold-soft); }
+    .fit-item { color:var(--muted); line-height:1.7; margin-top:10px; }
+
+    /* ── Section shared ── */
+    .section { margin-top:72px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:22px; }
+    .section-head h3 { font-size:34px; margin:0; letter-spacing:-.8px; }
+    .section-head p { margin:6px 0 0; color:var(--muted); font-size:16px; }
+
+    /* ── Work grid ── */
+    .work-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .work-card { border-radius:var(--radius-sm); overflow:hidden; position:relative; cursor:pointer; }
+    .work-thumb {
+      aspect-ratio:9/16; background:linear-gradient(180deg,#1a1710,#0e0e12);
+      display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+    }
+    .work-thumb::before {
+      content:""; position:absolute; inset:0; z-index:1;
+      background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.7));
+      transition:opacity .3s;
+    }
+    .work-thumb video {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    }
+    .work-card:hover .work-thumb::before { opacity:.6; }
+    .play-btn {
+      width:54px; height:54px; border-radius:50%; background:rgba(216,180,106,.15);
+      border:1.5px solid var(--line-strong); display:grid; place-items:center;
+      color:var(--gold-soft); font-size:20px; position:relative; z-index:2;
+      transition:background .2s, transform .2s, opacity .3s;
+    }
+    .work-card:hover .play-btn { opacity:0; }
+    .mute-btn {
+      position:absolute; top:12px; right:12px; z-index:3;
+      width:34px; height:34px; border-radius:50%; border:1px solid rgba(216,180,106,.3);
+      background:rgba(10,10,12,.65); color:var(--gold-soft); font-size:15px;
+      display:none; align-items:center; justify-content:center;
+      cursor:pointer; transition:background .2s;
+    }
+    .work-card:hover .mute-btn { display:flex; }
+    .mute-btn:hover { background:rgba(216,180,106,.2); }
+    .work-meta { position:absolute; bottom:0; left:0; right:0; padding:16px; z-index:2; }
+    .work-tag {
+      display:inline-flex; padding:5px 10px; border-radius:999px; font-size:11px; font-weight:800;
+      background:rgba(10,10,12,.65); border:1px solid rgba(216,180,106,.2); color:var(--gold-soft);
+      margin-bottom:8px;
+    }
+    .work-title { font-size:15px; font-weight:700; line-height:1.35; }
+
+    /* skeleton loader */
+    .work-card.skeleton .work-thumb {
+      background:linear-gradient(90deg,#1a1a1f 25%,#222228 50%,#1a1a1f 75%);
+      background-size:200% 100%;
+      animation:shimmer 1.4s infinite;
+    }
+    @keyframes shimmer { to { background-position:-200% 0; } }
+
+    /* empty state */
+    .work-empty {
+      grid-column:1/-1; padding:64px 24px; text-align:center;
+      border:1px dashed var(--line); border-radius:var(--radius-sm); color:var(--muted);
+    }
+    .work-empty p { margin:8px 0 0; font-size:15px; }
+
+    /* ── Services ── */
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .svc-card { padding:28px; border-radius:var(--radius-sm); position:relative; overflow:hidden; }
+    .svc-card::before {
+      content:""; position:absolute; inset:0; border-radius:inherit;
+      background:radial-gradient(circle at 0% 0%, rgba(216,180,106,.1), transparent 50%);
+      pointer-events:none;
+    }
+    .svc-icon { font-size:32px; margin-bottom:16px; }
+    .svc-card h4 { font-size:20px; margin:0 0 10px; letter-spacing:-.3px; }
+    .svc-card p { color:var(--muted); line-height:1.7; margin:0 0 16px; font-size:15px; }
+    .svc-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+    .svc-list li { color:var(--muted); font-size:14px; display:flex; gap:8px; align-items:flex-start; }
+    .svc-list li::before { content:"✦"; color:var(--gold); font-size:10px; margin-top:4px; flex:0 0 auto; }
+
+    /* ── Process ── */
+    .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; counter-reset:steps; }
+    .step { padding:28px 24px; border-radius:var(--radius-sm); position:relative; }
+    .step-num {
+      font-size:13px; font-weight:900; color:var(--gold); letter-spacing:1px;
+      margin-bottom:14px; display:block;
+    }
+    .step h4 { font-size:18px; margin:0 0 10px; }
+    .step p { color:var(--muted); font-size:14px; line-height:1.7; margin:0; }
+    .step-connector {
+      display:none;
+    }
+
+    /* ── Testimonials ── */
+    .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .testi-card { padding:28px; border-radius:var(--radius-sm); display:flex; flex-direction:column; gap:16px; }
+    .stars { color:var(--gold); font-size:16px; letter-spacing:2px; }
+    .testi-card blockquote { margin:0; font-size:16px; line-height:1.75; color:var(--text); font-style:italic; }
+    .testi-card blockquote::before { content:"\201C"; color:var(--gold); font-size:28px; line-height:0; vertical-align:-.5em; margin-right:4px; }
+    .testi-author { display:flex; align-items:center; gap:12px; margin-top:auto; }
+    .avatar {
+      width:44px; height:44px; border-radius:50%; flex:0 0 auto;
+      background:linear-gradient(135deg,#3a2c10,#1e1b14);
+      border:1.5px solid var(--line); display:grid; place-items:center;
+      font-weight:800; color:var(--gold-soft); font-size:16px;
+    }
+    .testi-name { font-size:14px; font-weight:700; }
+    .testi-handle { font-size:13px; color:var(--muted); margin-top:2px; }
+
+    /* ── Pricing ── */
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:start; }
+    .price-card { padding:32px; border-radius:var(--radius-sm); position:relative; overflow:hidden; }
+    .price-card.featured { border-color:rgba(216,180,106,.35); }
+    .price-card.featured::before {
+      content:""; position:absolute; inset:0;
+      background:radial-gradient(circle at 50% 0%, rgba(216,180,106,.1), transparent 55%);
+      pointer-events:none;
+    }
+    .popular-badge {
+      display:inline-flex; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:800;
+      background:linear-gradient(135deg,#f4dfb4,#d8b46a); color:#131313; margin-bottom:16px;
+    }
+    .price-name { font-size:14px; font-weight:700; color:var(--muted); letter-spacing:.5px; text-transform:uppercase; margin-bottom:8px; }
+    .price-amount { font-size:48px; font-weight:900; letter-spacing:-2px; line-height:1; }
+    .price-amount sup { font-size:22px; vertical-align:top; margin-top:8px; }
+    .price-amount span { font-size:16px; font-weight:500; color:var(--muted); }
+    .price-desc { color:var(--muted); font-size:14px; margin:10px 0 22px; line-height:1.6; }
+    .price-divider { border:none; border-top:1px solid var(--line); margin:20px 0; }
+    .price-features { list-style:none; margin:0 0 24px; padding:0; display:flex; flex-direction:column; gap:10px; }
+    .price-features li { font-size:14px; color:var(--muted); display:flex; gap:10px; align-items:flex-start; }
+    .price-features li .check { color:var(--gold); font-size:14px; flex:0 0 auto; margin-top:1px; }
+
+    /* ── CTA Banner ── */
+    .cta-banner {
+      margin-top:72px; padding:64px; border-radius:var(--radius); text-align:center;
+      background:linear-gradient(135deg,rgba(216,180,106,.08),rgba(216,180,106,.03));
+      border:1px solid rgba(216,180,106,.2); position:relative; overflow:hidden;
+    }
+    .cta-banner::before {
+      content:""; position:absolute; top:-80px; left:50%; transform:translateX(-50%);
+      width:400px; height:400px; border-radius:50%;
+      background:radial-gradient(circle, rgba(216,180,106,.12), transparent 65%);
+      pointer-events:none;
+    }
+    .cta-banner h2 { font-size:clamp(28px,5vw,52px); margin:0 0 14px; letter-spacing:-1px; position:relative; }
+    .cta-banner p { color:var(--muted); font-size:18px; margin:0 auto 28px; max-width:560px; line-height:1.7; position:relative; }
+    .cta-banner .cta-row { justify-content:center; }
+
+    /* ── Footer ── */
+    footer {
+      margin-top:72px; padding:32px 0 40px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .footer-copy { color:var(--muted); font-size:14px; }
+    .footer-links { display:flex; gap:20px; }
+    .footer-links a { color:var(--muted); font-size:14px; transition:color .2s; }
+    .footer-links a:hover { color:var(--text); }
+
+    /* ── Responsive ── */
+    @media (max-width:900px) {
+      .hero { grid-template-columns:1fr; }
+      .hero-side { display:none; }
+      .work-grid { grid-template-columns:repeat(2,1fr); }
+      .services-grid { grid-template-columns:1fr 1fr; }
+      .process-grid { grid-template-columns:1fr 1fr; }
+      .testi-grid { grid-template-columns:1fr 1fr; }
+      .pricing-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:600px) {
+      .hero-copy { padding:28px 22px; }
+      .work-grid { grid-template-columns:1fr 1fr; }
+      .services-grid { grid-template-columns:1fr; }
+      .process-grid { grid-template-columns:1fr; }
+      .testi-grid { grid-template-columns:1fr; }
+      .cta-banner { padding:40px 22px; }
+      .nav-links .link { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="brand">
+      <div class="logo">DS</div>
+      <div class="brand-copy">
+        <h1>Daren Saad</h1>
+        <p>Reels & Podcast Editor</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#work" class="link">Work</a>
+      <a href="#services" class="link">Services</a>
+      <a href="#pricing" class="link">Pricing</a>
+      <a href="#contact" class="btn">contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="panel hero-copy">
+      <span class="eyebrow">✦ Available for new projects</span>
+      <h2 class="hero-title">
+        Edits that <span class="gold">stop the scroll</span><br>and grow your brand
+      </h2>
+      <p class="lead">
+        Premium short-form video editing for travel creators, podcasters, and personal brands.
+        Strong hooks, Hinglish/English subtitles, and cinematic color grading — delivered fast.
+      </p>
+      <div class="cta-row">
+        <a href="#contact" class="btn">Get a Free Sample Edit ↗</a>
+        <a href="#work" class="ghost">View Work</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <strong>120+</strong>
+          <span>Reels edited &amp; published</span>
+        </div>
+        <div class="stat">
+          <strong>48h</strong>
+          <span>Average turnaround</span>
+        </div>
+        <div class="stat">
+          <strong>5★</strong>
+          <span>Rating from clients</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel hero-side">
+      <div>
+        <span class="badge">🎬 Latest edit — Travel Reel</span>
+        <div class="preview-box">
+          <div class="screen">
+            <div class="subtitle-demo">
+              Yaar ye jagah <span>literally paradise</span> hai — you HAVE to see this
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fit-box">
+        <h3>Who I work with</h3>
+        <p class="fit-item">✈️ Travel vloggers &amp; content creators</p>
+        <p class="fit-item">🎙️ Podcast hosts needing clip cutdowns</p>
+        <p class="fit-item">📱 Personal brands scaling on Reels &amp; Shorts</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section" id="work">
+    <div class="section-head">
+      <div>
+        <h3>Recent <span class="gold">Work</span></h3>
+        <p>A selection of travel reels, podcast clips, and branded content</p>
+      </div>
+      <a href="#contact" class="ghost">Request a Sample Edit</a>
+    </div>
+    <div class="work-grid" id="work-grid">
+      <!-- skeleton placeholders shown while fetching -->
+      <div class="card work-card skeleton"><div class="work-thumb"></div></div>
+      <div class="card work-card skeleton"><div class="work-thumb"></div></div>
+      <div class="card work-card skeleton"><div class="work-thumb"></div></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="section-head">
+      <div>
+        <h3>What I <span class="gold">Offer</span></h3>
+        <p>Everything your content needs to perform on short-form platforms</p>
+      </div>
+    </div>
+    <div class="services-grid">
+
+      <div class="panel svc-card">
+        <div class="svc-icon">✈️</div>
+        <h4>Travel Reels</h4>
+        <p>Cinematic edits that capture the feeling of a place and make viewers want to book their next trip.</p>
+        <ul class="svc-list">
+          <li>Cinematic color grading</li>
+          <li>Beat-synced cuts &amp; transitions</li>
+          <li>Hinglish/English captions</li>
+          <li>Hook writing included</li>
+        </ul>
+      </div>
+
+      <div class="panel svc-card">
+        <div class="svc-icon">🎙️</div>
+        <h4>Podcast Clip Cutdowns</h4>
+        <p>Turn long-form conversations into punchy, shareable clips optimized for Reels, Shorts, and TikTok.</p>
+        <ul class="svc-list">
+          <li>Best-moment selection</li>
+          <li>Animated subtitles</li>
+          <li>Noise reduction &amp; audio cleanup</li>
+          <li>Thumbnail frame selection</li>
+        </ul>
+      </div>
+
+      <div class="panel svc-card">
+        <div class="svc-icon">📱</div>
+        <h4>Creator &amp; Brand Content</h4>
+        <p>Short-form content for personal brands and products — scroll-stopping hooks and clean visual identity.</p>
+        <ul class="svc-list">
+          <li>Hook-first editing strategy</li>
+          <li>Brand color &amp; font overlays</li>
+          <li>CTA motion graphics</li>
+          <li>Platform-ready exports (9:16, 1:1)</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h3>How it <span class="gold">Works</span></h3>
+        <p>From raw footage to finished reel in 4 simple steps</p>
+      </div>
+    </div>
+    <div class="process-grid">
+      <div class="panel step">
+        <span class="step-num">01</span>
+        <h4>Send Your Footage</h4>
+        <p>Share your raw clips via Google Drive, WeTransfer, or any link. No specific format needed.</p>
+      </div>
+      <div class="panel step">
+        <span class="step-num">02</span>
+        <h4>Brief &amp; Direction</h4>
+        <p>Fill a short form about your vibe, target platform, and any reference edits you love.</p>
+      </div>
+      <div class="panel step">
+        <span class="step-num">03</span>
+        <h4>Edit &amp; Review</h4>
+        <p>I deliver the first cut within 48 hours. You get two revision rounds to get it perfect.</p>
+      </div>
+      <div class="panel step">
+        <span class="step-num">04</span>
+        <h4>Receive &amp; Post</h4>
+        <p>Get the final file optimized for your platform. Ready to upload and go viral.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h3>What Clients <span class="gold">Say</span></h3>
+      </div>
+    </div>
+    <div class="testi-grid">
+
+      <div class="panel testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>Daren's edits literally doubled my reel views overnight. The hooks he writes are insane — my audience grew by 4k followers in two weeks.</blockquote>
+        <div class="testi-author">
+          <div class="avatar">A</div>
+          <div>
+            <div class="testi-name">Aryan Mehta</div>
+            <div class="testi-handle">Travel Creator · 82K followers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>Best investment for my podcast. He pulls out the most engaging 60 seconds and the subtitles are always on point — Hinglish captions really hit different for my audience.</blockquote>
+        <div class="testi-author">
+          <div class="avatar">P</div>
+          <div>
+            <div class="testi-name">Priya Kapoor</div>
+            <div class="testi-handle">Podcast Host · The Real Talk Show</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>Super fast turnaround and the quality is genuinely cinematic. Our brand reels have never looked this good. Will be using Daren on every campaign going forward.</blockquote>
+        <div class="testi-author">
+          <div class="avatar">R</div>
+          <div>
+            <div class="testi-name">Rohan Singh</div>
+            <div class="testi-handle">Brand Founder · Wander Co.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <div>
+        <h3>Simple <span class="gold">Pricing</span></h3>
+        <p>No hidden fees. Pick the plan that fits your content volume.</p>
+      </div>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="panel price-card">
+        <div class="price-name">Starter</div>
+        <div class="price-amount"><sup>₹</sup>1,999<span>/reel</span></div>
+        <p class="price-desc">Perfect for one-off reels or testing the workflow before committing.</p>
+        <hr class="price-divider" />
+        <ul class="price-features">
+          <li><span class="check">✦</span> 1 short-form video (up to 90s)</li>
+          <li><span class="check">✦</span> Animated captions (EN or Hinglish)</li>
+          <li><span class="check">✦</span> Basic color grade</li>
+          <li><span class="check">✦</span> 2 revision rounds</li>
+          <li><span class="check">✦</span> 72h delivery</li>
+        </ul>
+        <a href="#contact" class="ghost card-btn" style="width:100%;">Get Started</a>
+      </div>
+
+      <div class="panel price-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <div class="price-name">Creator</div>
+        <div class="price-amount"><sup>₹</sup>6,999<span>/mo</span></div>
+        <p class="price-desc">4 reels per month — ideal for consistent creators building their presence.</p>
+        <hr class="price-divider" />
+        <ul class="price-features">
+          <li><span class="check">✦</span> 4 short-form videos/month</li>
+          <li><span class="check">✦</span> Cinematic color grading</li>
+          <li><span class="check">✦</span> Hook writing &amp; script review</li>
+          <li><span class="check">✦</span> Animated captions (EN + Hinglish)</li>
+          <li><span class="check">✦</span> 48h turnaround per reel</li>
+          <li><span class="check">✦</span> Unlimited revisions</li>
+          <li><span class="check">✦</span> Dedicated WhatsApp support</li>
+        </ul>
+        <a href="#contact" class="btn card-btn" style="width:100%;">Book This Plan ↗</a>
+      </div>
+
+      <div class="panel price-card">
+        <div class="price-name">Brand</div>
+        <div class="price-amount"><sup>₹</sup>14,999<span>/mo</span></div>
+        <p class="price-desc">10 reels/month with priority delivery — built for agencies and growing brands.</p>
+        <hr class="price-divider" />
+        <ul class="price-features">
+          <li><span class="check">✦</span> 10 short-form videos/month</li>
+          <li><span class="check">✦</span> Full brand kit integration</li>
+          <li><span class="check">✦</span> Motion graphics &amp; CTAs</li>
+          <li><span class="check">✦</span> Hook writing for each reel</li>
+          <li><span class="check">✦</span> 24h priority turnaround</li>
+          <li><span class="check">✦</span> Unlimited revisions</li>
+          <li><span class="check">✦</span> Weekly strategy call</li>
+        </ul>
+        <a href="#contact" class="ghost card-btn" style="width:100%;">Let's Talk</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner" id="contact">
+    <h2>Ready to <span class="gold">grow faster</span>?</h2>
+    <p>Send your raw footage and I'll deliver a free sample edit within 48 hours — no commitment needed.</p>
+    <div class="cta-row">
+      <a href="mailto:darensaad121@gmail.com" class="btn">Get Your Free Sample Edit ↗</a>
+      <a href="https://wa.me/917860653756" class="ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-copy">© 2025 Daren Saad · Travel &amp; Podcast Reels Editor</div>
+      <div class="footer-links">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="mailto:hello@darensaad.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script>
+  const API = 'http://localhost:8000';
+  const grid = document.getElementById('work-grid');
+
+  async function loadVideos() {
+    try {
+      const res = await fetch(`${API}/api/videos`);
+      if (!res.ok) throw new Error('API error');
+      const videos = await res.json();
+
+      grid.innerHTML = '';
+
+      if (videos.length === 0) {
+        grid.innerHTML = `
+          <div class="work-empty">
+            <strong>No videos uploaded yet</strong>
+            <p>Upload your first reel from the admin panel to see it here.</p>
+          </div>`;
+        return;
+      }
+
+      videos.forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'card work-card';
+        card.innerHTML = `
+          <div class="work-thumb">
+            <video src="${API}${v.url}" muted playsinline loop preload="metadata"></video>
+            <button class="mute-btn" title="Toggle audio">🔇</button>
+            <div class="play-btn">▶</div>
+            <div class="work-meta">
+              <span class="work-tag">${v.tag}</span>
+              <div class="work-title">${v.title}</div>
+            </div>
+          </div>`;
+
+        const video = card.querySelector('video');
+        const muteBtn = card.querySelector('.mute-btn');
+
+        card.addEventListener('mouseenter', () => video.play());
+        card.addEventListener('mouseleave', () => {
+          video.pause();
+          video.currentTime = 0;
+          video.muted = true;
+          muteBtn.textContent = '🔇';
+        });
+
+        muteBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          video.muted = !video.muted;
+          muteBtn.textContent = video.muted ? '🔇' : '🔊';
+        });
+
+        grid.appendChild(card);
+      });
+    } catch {
+      grid.innerHTML = `
+        <div class="work-empty">
+          <strong>Could not load videos</strong>
+          <p>Make sure the backend is running at ${API}</p>
+        </div>`;
+    }
+  }
+
+  loadVideos();
+</script>
+</body>
+</html>
